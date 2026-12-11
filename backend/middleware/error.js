@@ -1,5 +1,15 @@
 module.exports = function errorHandler(err, req, res, next) {
   console.error(err);
+  if (err.name === 'MulterError') {
+    const status = err.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
+    const message = err.code === 'LIMIT_FILE_SIZE'
+      ? 'Each uploaded file must be 5 MB or smaller.'
+      : 'The uploaded files or form fields exceed the allowed limits.';
+    return res.status(status).json({ message });
+  }
+  if (err.status === 413) {
+    return res.status(413).json({ message: 'Each uploaded file must be 5 MB or smaller.' });
+  }
   if (err.name === 'ValidationError') {
     return res.status(400).json({ message: 'Validation failed', details: err.errors });
   }

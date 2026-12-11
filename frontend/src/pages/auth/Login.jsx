@@ -41,7 +41,7 @@ export default function Login() {
         <form className="auth-form" onSubmit={submit}>
           <div className="mobile-auth-brand"><Activity /> MOTIONFIT</div>
           <h1>Welcome back</h1>
-          <p>Sign in to continue your movement assessment.</p>
+          <p>Sign in to continue to your movement workspace.</p>
           <label>Email address<input type="email" required value={values.email} onChange={(e) => setValues({ ...values, email: e.target.value })} placeholder="name@example.com" /></label>
           <label>Password<div className="password-field"><input type={show ? 'text' : 'password'} required value={values.password} onChange={(e) => setValues({ ...values, password: e.target.value })} placeholder="Enter your password" /><button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>{show ? <EyeOff /> : <Eye />}</button></div></label>
           <div className="form-options"><label className="check-label"><input type="checkbox" checked={values.remember} onChange={(e) => setValues({ ...values, remember: e.target.checked })} />Remember me</label><Link to="/forgot-password" onClick={(e) => e.preventDefault()}>Forgot password?</Link></div>

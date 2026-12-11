@@ -2,15 +2,16 @@ import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Activity, CalendarClock, Dumbbell, Home, LogOut, Menu,
-  Settings, TrendingUp, UserRound, X
+  Settings, Stethoscope, TrendingUp, UserRound, X
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 const items = [
-  { to: '/home', label: 'Home', Icon: Home },
-  { to: '/exercises', label: 'My Exercises', Icon: Dumbbell },
-  { to: '/progress', label: 'My Progress', Icon: TrendingUp },
-  { to: '/history', label: 'Assessment History', Icon: CalendarClock },
+  { to: '/home', label: 'Overview', Icon: Home },
+  { to: '/exercises', label: 'Movement Library', Icon: Dumbbell },
+  { to: '/progress', label: 'Progress', Icon: TrendingUp },
+  { to: '/consult-doctor', label: 'Consult a Doctor', Icon: Stethoscope },
+  { to: '/history', label: 'Movement History', Icon: CalendarClock },
   { to: '/profile', label: 'My Profile', Icon: UserRound },
   { to: '/settings', label: 'Settings', Icon: Settings }
 ];
@@ -48,10 +49,10 @@ export default function AppLayout() {
       <main className="main-area">
         <header className="topbar">
           <button className="menu-button" onClick={() => setOpen(true)} aria-label="Open menu"><Menu /></button>
-          <div className="topbar-title">Movement Assessment Platform</div>
+          <div className="topbar-title">Movement Analysis Platform</div>
           <div className="profile-chip">
             <div className="avatar">{user?.fullName?.charAt(0) || 'U'}</div>
-            <div><strong>{user?.fullName}</strong><small>Patient</small></div>
+            <div><strong>{user?.fullName}</strong><small>User</small></div>
           </div>
         </header>
         <div className="page-content"><Outlet /></div>

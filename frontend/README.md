@@ -1,16 +1,13 @@
-# React + Vite
+# MOTIONFIT frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The React and Vite frontend provides authentication, a six-region movement library, shared movement-session screens, session history, progress views, profile management, settings, and the doctor consultation request flow.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Install dependencies with `npm install`, then start the Vite development server with `npm run dev`. The Vite configuration proxies `/api` requests to `http://localhost:5000`; start the backend separately.
 
-## React Compiler
+## Current integration status
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Movement charts display live values only when supplied with real data. Camera tracking, sensor readings, and AI analysis are reserved for future integrations and are not connected in this frontend.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The consultation directory is demo data and is not a list of verified clinicians. Requests and report uploads are saved through authenticated backend routes; email notifications, doctor-side report access, and video appointments are not connected.

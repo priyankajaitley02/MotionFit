@@ -19,6 +19,7 @@ app.use('/api/exercises', require('./routes/exerciseRoutes'));
 app.use('/api/assessments', require('./routes/assessmentRoutes'));
 app.use('/api/profile', require('./routes/profileRoutes'));
 app.use('/api/progress', require('./routes/progressRoutes'));
+app.use('/api/consultations', require('./routes/consultationRoutes'));
 app.use(errorHandler);
 
 async function start() {
